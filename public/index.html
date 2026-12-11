@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Inventory Management App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/504f847f8a.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="theme-01-ocean">
+    <div class="container">
+        <div class="navbar" id="navbar">
+            <span class="logo" id="logo">
+                Ventry
+            </span>
+            <ul>
+                <a href="#" id="nav-links" class="nav-link dashboard-link" onclick="switchMainContent('.dashboard-link', 'dashboard-content')">
+                    <i class="ri-dashboard-line"></i>
+                    <!-- Dashboard -->
+                </a>
+                <a href="#" id="nav-links-two" class="nav-link orders-link" onclick="switchMainContent('.orders-link', 'orders-content')">
+                    <i class="ri-file-list-3-line"></i>
+                    <!-- Orders -->
+                </a>
+                <a href="#" id="nav-links-three" class="nav-link price-link" onclick="switchMainContent('.price-link', 'price-content')">
+                    <i class="ri-price-tag-3-line"></i>
+                    <!-- Price -->
+                </a>
+                <a href="#" id="nav-links-four" class="nav-link inventory-link" onclick="switchMainContent('.inventory-link', 'inventory-content')">
+                    <i class="ri-box-1-line"></i>
+                    <!-- Inventory -->
+                </a>
+                <a href="#" id="nav-links-five" class="nav-link purchase-orders-link" onclick="switchMainContent('.purchase-orders-link', 'purchase-orders-content')">
+                    <i class="ri-add-large-fill"></i>
+                    <!-- Purchase Order -->
+                </a>
+                <a href="#" id="nav-links-six" class="nav-link finance-link" onclick="switchMainContent('.finance-link', 'finance-content')">
+                    <i class="ri-wallet-line"></i>
+                    <!-- Finance -->
+                </a>
+                <a href="#" id="nav-links-seven" class="nav-link customer-link" onclick="switchMainContent('.customer-link', 'customer-content')">
+                    <i class="ri-user-line"></i>
+                    <!-- Customers -->
+                </a> 
+            </ul>
+        </div>
+
+        <div class="content">
+
+            <div class="top-content">
+                <span class="h" id="content-name">Dashboard</span>
+                <div class="di">
+                    <div>
+                    <span class="name" id="usrnm">Emmanuel Eze</span>
+                    <span class="role" id="usrle">Admin</span>
+                    </div>
+                    <i class="fa-solid fa-gear" style="cursor: pointer;" class="nav-link manage-account-link" onclick="switchMainContent('.manage-account-link', 'manage-account-content')"></i>
+                     <!-- <i class="fa-solid fa-plus"></i> -->
+                    
+                </div>
+
+            </div>
+
+            <!-- Dashboard -->
+            <div class="content-container dashboard-content" id="dashboard-content">
+
+                <div class="dash-overview">
+
+                    <div class="box-1">
+                        <div class="box-1-txt">
+                            <p>Hi, <span id="user-name-text-dashboard">Emmanuel</span></p>
+                            <p id="dateDisplay">Wednesday, 6 May 2026</p>
+                        </div>
+
+                        <div class="box-1-stat">
+                       
+                            <span class="b1s-h">Total Earings</span>
+                            <span class="b1s-dir">
+                                <span class="n1">
+                                     <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <span id="rev-per">+30.15%</span>
+                                </span>
+                            </span>
+                            
+                            <div class="ins1">
+                                <span class="b1s-amt" id="revText">₦12,384,839</span>
+                                <span class="b1s-tf">from this week</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="box-2">
+                        <i class="ri-archive-2-line"></i>
+                        <p class="dis">Total Orders</p>
+                        <p class="nbr" id="dash-order-ttd-text">148</p>
+                        <div class="n0a-89k">
+                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> <p id="ord-per">+20.15%</p></span>
+                            <span class="tmefr">from this week</span>
+                        </div>
+                    </div>
+
+                    <div class="box-3">
+                        <i class="ri-logout-box-r-line"></i>
+                        <p class="dis">Total Sales</p>
+                        <p class="nbr" id="dashcnttotalsalestext">3835</p>
+                        <div class="n0a-89k">
+                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> <p id="sal-per">+45.15%</p></span>
+                            <span class="tmefr">from this week</span>
+                        </div>
+                    </div>
+
+                    <div class="box-4">
+                        <i class="ri-login-box-line"></i>
+                        <p class="dis">Total Purchase</p>
+                        <p class="nbr" id="dashcnttotalpurchasetext">3500</p>
+                        <div class="n0a-89k">
+                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> <p id="pur-per">+40.15%</p></span>
+                            <span class="tmefr">from this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="drinks-brand-info">
+                    <p>Drinks Availability</p>
+                    <div class="jn1k">
+                        <span>Total drink type</span>
+                        <span>130</span>
+                    </div>
+                    <canvas id="myCanvas" style="background: white; max-width: 350px; max-height:260px;"></canvas>
+                </div> -->
+
+                    <div class="panel">
+                    <p>Drinks Availability</p>
+                    <div class="head">
+                        <span>Total drink</span>
+                        <span id="totaldrinksText">130</span>
+                    </div>
+                    <div class="box"><canvas id="drinksChart"></canvas></div>
+                
+                </div>
+
+                <div class="revenue-board">
+                    <div class="he8ad">
+                        <span>Revenue</span>
+                        <!-- <select id="revenue-select" class="revenue-selcet-option">
+                            <option value="week">This Week</option>
+                            <option value="month">Last Month</option>
+                            <option value="lastthreemonth">Last 3 Months</option>
+                            <option value="lastsixmonth">Last 6 Months</option>
+                            <option value="year">Last Year</option>
+                        </select> -->
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <!-- <div class="order-overview-board">
+                    <div class="he8ad">
+                        <span>Orders Overview</span>
+                        <select name="" id="order-overview-select" class="order-overview-select">
+                            <option value="Last Week">This Week</option>
+                            <option value="Last Week">Last Week</option>
+                            <option value="Last Month">Last Month</option>
+                            <option value="Last 3 Months">Last 3 Months</option>
+                            <option value="Last 6 Months">Last 6 Months</option>
+                            <option value="Last Year">Last Year</option>
+                        </select>
+                    </div>
+                    <canvas id="ordersChart"></canvas>
+                </div> -->
+
+                <div class="themes-button-container">
+                    <div class="heading-desc">
+                        <span>Notes</span>
+                        <a onclick="switchMainContent('.note-link', 'note-content')">See more <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="notes-container" id="notes-container">
+
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                    </div>
+           
+                </div>
+
+                <!-- <div class="top-category">
+                    <div class="he8ad">
+                        <span>Stock movement</span>
+                    </div>
+                    <canvas id="topCategoryChart"></canvas>
+                </div> -->
+
+                <div class="top-brand">
+                    <div class="he8ad">
+                        <span>Sales</span>
+                            <!-- <select name="" class="top-brand-select">
+                            <option value="Last Week">This Week</option>
+                            <option value="Last Week">Last Week</option>
+                            <option value="Last Month">Last Month</option>
+                            <option value="Last 3 Months">Last 3 Months</option>
+                            <option value="Last 6 Months">Last 6 Months</option>
+                            <option value="Last Year">Last Year</option>
+                        </select> -->
+                    </div>
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="orders-info">
+                    <p>Orders list</p>
+                <div class="info-table">
+                    <div class="ith">
+                            <span>Order Id</span>
+                            <span>Customer Name</span>
+                            <span>Crate Amount</span>
+                            <span>Amount (₦)</span>
+                            <span>Payment Method</span>
+                            <span>Time</span>
+                    </div>
+                    <div class="itb" id="odlistdasboard">
+                        <div class="tl">
+                            <span>ORD-LWD8K7J-F8A2N</span>
+                            <span>Bills restuarant</span>
+                            <span>232</span>
+                            <span>4028920</span>
+                            <span><span class="payment-method">Transfer</span></span>
+                            <span>08:41:05 AM</span>
+                        </div>
+                          <div class="tl">
+                            <span>ORD-LWD8K7J-F8A2N</span>
+                            <span>Gudu</span>
+                            <span>232</span>
+                            <span>4028920</span>
+                            <span><span class="payment-method">POS</span></span>
+                            <span>08:41:05</span>
+                        </div>
+                          <div class="tl">
+                           <span>ORD-LWD8K7J-F8A2N</span>
+                            <span>Chidi</span>
+                            <span>4</span>
+                            <span>40020</span>
+                            <span><span class="payment-method">Cash</span></span>
+                            <span>08:41:05</span>
+                        </div>
+                          <div class="tl">
+                         <span>ORD-LWD8K7J-F8A2N</span>
+                            <span>Blake</span>
+                            <span>2302</span>
+                            <span>4128920</span>
+                            <span><span class="payment-method">Transfer</span></span>
+                            <span>08:41:05</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+               
+                <div class="top-drinks">
+                    <div class="head"><span>Themes</span></div>
+                    <div class="thbtn">
+                        <button id="theme-1-btn">1 Ocean</button>
+                        <button id="theme-2-btn">2 Forest</button>
+                        <button id="theme-3-btn">3 Plum</button>
+                        <button id="theme-4-btn">4 Warm Graphite</button>
+                        <button id="theme-5-btn">5 Wine</button>
+                        <button id="theme-6-btn">6 Brutal</button>
+                        <button id="theme-7-btn">7 Neon</button>
+                        <button id="theme-8-btn">8 Deepsea</button>
+                        <button id="theme-9-btn">9 Colorblock</button>
+                        <button id="theme-10-btn">10 Terminal</button>
+                        <button id="theme-11-btn">11 Graphite</button>
+                        <button id="theme-12-btn">12 Cobalt</button>
+                        <button id="theme-13-btn">13 Emerald</button>
+                        <button id="theme-14-btn">14 Contrast</button>
+                        <button id="theme-15-btn">15 Violet</button>
+                        <button id="theme-16-btn">16 Deep Teal</button>
+                        <button id="theme-17-btn">17 Jade</button>
+                        <button id="theme-18-btn">18 Pine</button>
+                        <button id="theme-19-btn">19 Ocean</button>
+                        <button id="theme-20-btn">20 Azure</button>
+                        <button id="theme-21-btn">21 Royal</button>
+                        <button id="theme-22-btn">22 Indigo</button>
+                        <button id="theme-23-btn">23 Violet</button>
+                        <button id="theme-24-btn">24 Purple</button>
+                        <button id="theme-25-btn">25 Orchid</button>
+                        <button id="theme-26-btn">26 Plum Magenta</button>
+                        <button id="theme-27-btn">27 Steel</button>
+                        <button id="theme-28-btn">28 Neutral</button>
+                        <button id="theme-29-btn">29 Light Neutral</button>
+                        <button id="theme-30-btn">30 Slate Blue</button>
+                        <button id="theme-31-btn">31 Mint Dark</button>
+                        <button id="theme-32-btn">32 Vivid Cyan</button>
+                        <button id="theme-33-btn">33 Electric Blue</button>
+                        <button id="theme-34-btn">34 Vivid Emerald</button>
+                        <button id="theme-35-btn">35 Vivid Violet</button>
+                        <button id="theme-36-btn">36 Vivid Magenta</button>
+                        <button id="theme-37-btn">37 Teal Blue</button>
+                        <button id="theme-38-btn">38 Navy Soft</button>
+                        <button id="theme-39-btn">39 White Cards Blue</button>
+                        <button id="theme-40-btn">40 White Cards Green</button>
+                        <button id="theme-41-btn">41 White Cards Purple</button>
+                        <button id="theme-42-btn">42 White Cards Cyan</button>
+                        <button id="theme-43-btn">43 Colorblock Indigo</button>
+                        <button id="theme-44-btn">44 Brutal Teal</button>
+                        <button id="theme-45-btn">45 Terminal Green</button>
+                        <button id="theme-46-btn">46 Airy Blue</button>
+                        <button id="theme-47-btn">47 Airy Sky</button>
+                        <button id="theme-48-btn">48 Airy Teal</button>
+                        <button id="theme-49-btn">49 Airy Mint</button>
+                        <button id="theme-50-btn">50 Airy Violet</button>
+                        <button id="theme-51-btn">51 Airy Magenta</button>
+                        <button id="theme-52-btn">52 Pastel Blue</button>
+                        <button id="theme-53-btn">53 Pastel Aqua</button>
+                        <button id="theme-54-btn">54 Pastel Mint</button>
+                        <button id="theme-55-btn">55 Pastel Lavender</button>
+                        <button id="theme-56-btn">56 Pastel Pink</button>
+                        <button id="theme-57-btn">57 Pastel Periwinkle</button>
+                        <button id="theme-58-btn">58 Navy Sidebar</button>
+                        <button id="theme-59-btn">59 Teal Sidebar</button>
+                        <button id="theme-60-btn">60 Indigo Sidebar</button>
+                        <button id="theme-61-btn">61 Graphite Sidebar</button>
+                        <button id="theme-62-btn">62 Green Sidebar</button>
+                        <button id="theme-63-btn">63 Plum Sidebar</button>
+                        <button id="theme-64-btn">64 Tinted Lilac</button>
+                        <button id="theme-65-btn">65 Tinted Sky</button>
+                        <button id="theme-66-btn">66 Colorblock Blue</button>
+                        <button id="theme-67-btn">67 Colorblock Teal</button>
+                        <button id="theme-68-btn">68 Brutal Blue</button>
+                        <button id="theme-69-btn">69 Brutal Lilac</button>
+                        <button id="theme-70-btn">70 Soft Round Blue</button>
+                        <button id="theme-71-btn">71 Soft Round Mint</button>
+                        <button id="theme-72-btn">72 Minimal White</button>
+                        <button id="theme-73-btn">73 Mono White</button>
+                        <button id="theme-74-btn">74 Terminal Light</button>
+                        <button id="theme-75-btn">75 Tinted Aqua</button>
+                        <button id="theme-76-btn">76 Volt Split</button>
+                        <button id="theme-77-btn">77 Ultraviolet Dawn</button>
+                        <button id="theme-78-btn">78 Arctic Terminal</button>
+                        <button id="theme-79-btn">79 Neon Tokyo</button>
+                        <button id="theme-80-btn">80 Sky Chrome</button>
+                        <button id="theme-81-btn">81 Dark Mixed</button>
+                        <button id="theme-82-btn">82 Dark Softer</button>
+                        <button id="theme-83-btn">83 Teal Warm</button>
+                        <button id="theme-84-btn">84 Calm Slate</button>
+                        <button id="theme-85-btn">85 Solid Modern</button>
+                        <button id="theme-86-btn">86 Mint Plum</button>
+                        <button id="theme-87-btn">87 Sea Coral</button>
+                        <button id="theme-88-btn">88 Berry Lime</button>
+                        <button id="theme-89-btn">89 Navy Peach</button>
+                        <button id="theme-90-btn">90 Forest Lilac</button>
+                        <button id="theme-91-btn">91 Wine Aqua</button>
+                        <button id="theme-92-btn">92 Indigo Citrus</button>
+                        <button id="theme-93-btn">93 Teal Magenta</button>
+                        <button id="theme-94-btn">94 Copper Slate</button>
+                        <button id="theme-95-btn">95 Ocean Sunset</button>
+                    </div>
+                </div>
+                <div class="low-stocks">
+                    <div class="head">Low Stock</div>
+                    <div id="low-stock-card">
+                        <div class="ls-card-cnt">
+                                <span>Star</span>
+                                <span>20 Crates</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="sales-btn">
+                <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+            <!-- Orders -->
+            <div class="orders-content content-container" id="orders-content" style="display: none;">
+                <section>
+                    <!-- <h2>Orders</h2> -->
+                    <div class="orders-top-content">
+                        <div class="card ttd-order">
+
+                            <div style="border-radius: 0;">
+                                <i class="fa-solid fa-receipt icn"></i>
+                                <span id="ord-cnt-tdd-ord"></span>
+                            </div>
+                            <div style="border-radius: 0;" class="btm">
+                                <span>Total Orders</span>
+                                <span>Today</span>
+                            </div>
+
+                        </div>
+
+                        <div class="card txt-cnt">
+                            <div>
+                                <i class="fa-solid fa-receipt icn"></i>
+                            </div>
+                            <div class="oit-cnt">
+                                <span id="ord-cnt-mth-ord"></span>
+                                <span>Orders this month</span>
+                            </div>
+                        </div>
+
+                        <div class="card txt-cnt">
+                            <div>
+                                <i class="fa-solid fa-receipt icn"></i>
+                            </div>
+                            <div class="oit-cnt">
+                                <span id="ord-cnt-yr-ord"></span>
+                                <span>Orders this year</span>
+                            </div>
+                        </div>
+
+                        <div class="orders-overview">
+                            <div class="head">
+                                <span>Order Overview</span>
+                            </div>
+                            <canvas id="orders-page-chart"></canvas>
+                        </div>
+                    </div>
+                    
+
+                    <br>
+
+                    <div class="order-table">
+                        <div class="orders-info">
+                            <p>Orders list</p>
+                        
+                        <div class="info-table">
+                            <div class="ith">
+                                <span>Order Id</span>
+                                <span>Customer Name</span>
+                                <span>Crate Amount</span>
+                                <span>Amount (₦)</span>
+                                <span>Payment Method</span>
+                                <span>Time</span>
+                            </div>
+                            <div class="itb" id="order-list-container">
+                                <div class="tl" onclick="generateReceipt('ORD-0000000000001')">
+                                    <span>ORD-LWD8K7J-F8A2N</span>
+                                    <span>Bills restuarant</span>
+                                    <span>232</span>
+                                    <span>4028920</span>
+                                    <span><span class="payment-method">Transfer</span></span>
+                                    <span>08:41:05</span>
+                                </div>
+                            </div>
+                        </div>
+                        </div>  
+                    </div>
+
+                    <br>
+                    <div class="overlay" id="overlay" style="display: none;">
+                        <div class="order-receipt"> 
+                            <div>
+                                <h3>ORDER ID</h3>
+                                <span class="oid">ORD-LWD8K7J-F8A2N</span>
+                            </div>
+
+                            <div class="cus-info-cnt">
+                                <div class="or-left">
+                                    <div>
+                                        <h3>Customer name</h3>
+                                        <span>John Williams</span>
+                                    </div>
+                                    <div>
+                                        <h3>Crates Total</h3>
+                                        <span>123 Crates<span>
+                                    </div>
+                                </div>
+                            
+                                <div class="or-right">
+                                    <div>
+                                        <h3>Payment method</h3>
+                                        <span>Transfer</span>
+                                    </div>
+                                    <div>
+                                        <h3>Order time</h3>
+                                        <span>16 Nov, 10:42 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="recepit-items">
+                                <h2>Purchased Drinks</h2>
+                                    <li>
+                                        <div>
+                                        <span>Heineken 60cl</span>
+                                        <h3>Qty: 2 x ₦15000</h3>
+                                        </div>
+                                        <span>₦30000</span>
+                                    </li>
+                                    <li>
+                                        <div>
+                                        <span>Desperado</span>
+                                        <h3>Qty: 1 x ₦21000</h3>
+                                        </div>
+                                        <span>₦21000</span>
+                                    </li>
+                                    <li>
+                                        <div>
+                                        <span>Big Stout</span>
+                                        <h3>Qty: 10 x ₦19000</h3>
+                                        </div>
+                                        <span>₦190000</span>
+                                    </li>
+                            </div>
+
+                            <div class="receipt-total-area">
+                                <h2>Total Amount:</h2>
+                                <span>₦ 241000</span>
+                            </div>
+
+                            <div class="dp-act-btns">
+                                <button onclick="logCnsle('One')">
+                                    <i class="fa-solid fa-print"></i>
+                                    <span>Print receipt</span>
+                                </button>
+                                <button onclick="logCnsle('Two')">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Download PDF</span>
+                                </button>
+                                <button  onclick="closeGeneratedReceipt()">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <span>Close</span>
+                                </button>
+                                
+                            </div>
+                        </div>  
+                    </div>
+
+
+
+                    <!-- Sales button -->
+                    <button class="sales-btn">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </section>
+            </div>
+            <!-- Price -->
+            <div class="price-content content-container" id="price-content" style="display: none;">
+                  <div class="order-table">
+                        <div class="orders-info">
+                            <p>Price list</p>
+                        
+                        <div class="info-table">
+                            <div class="ith">
+                                <span>Drink Name</span>
+                                <span>Drink ID</span>
+                                <span>First Price (₦)</span>
+                                <span>Second Price (₦)</span>
+                                <span>Third Price (₦)</span>
+                            </div>
+                            <div class="itb" id="itb">
+                                <div class="tl">
+                                    <div>
+                                    <span>Heineken</span>
+                                    <span>001</span>
+                                    <span>16500</span>
+                                    <span>16000</span>
+                                    <span>15500</span>
+                                    </div>
+                                    <div class="change-price-cnt">
+                                        <input type="number" placeholder="Price One (₦)">
+                                        <input type="number" placeholder="Price Two (₦)">
+                                        <input type="number" placeholder="Price Three (₦)">
+                                        <button>Save Changes</button>
+                                    </div>
+                                </div>                               
+                                <div class="tl">
+                                    <div>
+                                    <span>Heineken</span>
+                                    <span>001</span>
+                                    <span>16500</span>
+                                    <span>16000</span>
+                                    <span>15500</span>
+                                    </div>
+                                    <div class="change-price-cnt">
+                                        <input type="number" placeholder="Price One (₦)">
+                                        <input type="number" placeholder="Price Two (₦)">
+                                        <input type="number" placeholder="Price Three (₦)">
+                                        <button>Save Changes</button>
+                                    </div>
+                                </div>                               
+                                <div class="tl">
+                                    <div>
+                                    <span>Heineken</span>
+                                    <span>001</span>
+                                    <span>16500</span>
+                                    <span>16000</span>
+                                    <span>15500</span>
+                                    </div>
+                                    <div class="change-price-cnt">
+                                        <input type="number" placeholder="Price One (₦)">
+                                        <input type="number" placeholder="Price Two (₦)">
+                                        <input type="number" placeholder="Price Three (₦)">
+                                        <button>Save Changes</button>
+                                    </div>
+                                </div>                               
+                                <div class="tl">
+                                    <div>
+                                    <span>Heineken</span>
+                                    <span>001</span>
+                                    <span>16500</span>
+                                    <span>16000</span>
+                                    <span>15500</span>
+                                    </div>
+                                    <div class="change-price-cnt">
+                                        <input type="number" placeholder="Price One (₦)">
+                                        <input type="number" placeholder="Price Two (₦)">
+                                        <input type="number" placeholder="Price Three (₦)">
+                                        <button>Save Changes</button>
+                                    </div>
+                                </div>                               
+                                <div class="tl">
+                                    <div>
+                                    <span>Heineken</span>
+                                    <span>001</span>
+                                    <span>16500</span>
+                                    <span>16000</span>
+                                    <span>15500</span>
+                                    </div>
+                                    <div class="change-price-cnt">
+                                        <input type="number" placeholder="Price One (₦)">
+                                        <input type="number" placeholder="Price Two (₦)">
+                                        <input type="number" placeholder="Price Three (₦)">
+                                        <button>Save Changes</button>
+                                    </div>
+                                </div>     
+
+                            </div>
+                        </div>
+                        </div>  
+
+                        <button class="sales-btn">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+            </div>
+            <!-- Inventory -->
+            <div class="inventory-content content-container" id="inventory-content" style="display: none;">
+                <section>
+                    <button onclick="showAddDrinkForm()" id="shdfrm">Add a new drink</button>
+                    <div class="add-new-drink-form" id="add-new-drink-form" style="display: none;">
+                        <h2>Add drink</h2>
+                        <div class="andf-row">
+                            <div>
+                                <label>Drink Name:</label>
+                                <input type="text" style="width: 300px !important;" id="add-drink-drink-name-input">
+                            </div>
+                            <div>
+                                <label>Amount in stock:</label>
+                                <input type="number" id="add-drink-drink-amt-input">
+                            </div>                            
+                        </div>
+                        <div class="andf-row">
+                            <div>
+                                <label>Cost Price:</label>
+                                <input type="number" id="add-drink-drink-cp-input">
+                            </div>
+                            <div>
+                                <label>Selling price (1):</label>
+                                <input type="number" id="add-drink-drink-sp-one-input">
+                            </div>                            
+                            <div>
+                                <label>Selling price (2):</label>
+                                <input type="number" id="add-drink-drink-sp-two-input">
+                            </div>                            
+                            <div>
+                                <label>Selling price (3):</label>
+                                <input type="number" id="add-drink-drink-sp-three-input">
+                            </div>                            
+                        </div>
+                        <button onclick="AddDrinks()"><i class="fa-plus fa-solid"></i>Add Drink</button>
+                    </div>
+                    <div class="order-table">
+                        <div class="orders-info">
+                            <div class="info-table">
+                                    <div class="ith">
+                                        <span>Drink Name</span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span>Amount</span>
+                                    </div>
+                                    <div class="itb"  id="inventory-container">
+                                        <div class="tl">                                 
+                                            <span>Heineken</span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span>230</span>
+                                        </div>                               
+                                    </div>
+                            </div>  
+                        </div>
+                <button class="sales-btn">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                </section>
+            </div>
+            <!-- Purchase -->
+            <div class="purchase-orders-content content-container" id="purchase-orders-content" style="display: none;">
+                <section>
+                    <button id="mp-btn" onclick="showPurchaseFrom()">Make Purchase</button>
+                       <div class="generate-purchase-form" style="display: none;">
+                        <div class="dis-name">
+                            <div>
+                                <label>Distributor Name:</label>
+                               <input type="text" id="disName" style="width: 300px;">
+                            </div>
+                        </div>
+                        <div class="drink-qty">
+                            <div>
+                                <label>Drink:</label>
+                                <select id="pur-dnk-sel" class="purchase-drnk-sel">
+                                    <option>Select Drink</option>
+                                </select>
+                            </div>
+                            <div>
+                               <label>Quantity:</label>
+                                <input type="number" id="pur-dk-qty" class="pur-dk-qnty">
+                            </div>
+                        
+                            <button class="pdqbtn" disabled onclick="additemtoCurrentPurchase()">Add</button>
+                        </div>
+                        <button style="margin-left: auto; width: fit-content; padding: 0 5px;" id="pur-order-btn" onclick="createPurchase()">Create Purchase</button>
+                    </div>
+
+                    <div class="create-order-checkout" id="pur-checkout-cnt" style="display: none;">
+                        <div class="coc-cnt">
+                            <div class="coc-header">
+                                <div style="display: flex; flex-direction: column; gap: 5px;">
+                                    <p id="DisNameText">Distributor Name</p>
+                                    <span id="DisOrderIDText">Purchase ID</span>
+                                </div>
+                            </div>
+                            <div class="coc-body" id="currentPurcaseList">
+                                <div class="coc-r">
+                                    <div>
+                                        <h4>Heineken</h4>
+                                    </div>
+                                    <div>
+                                        <i class="fa-solid fa-trash"></i>
+                                        <span style="font-weight: 700; font-size: 16px !important ;">300 Crates</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coc-total-area">
+                            <div>
+                                <span></span>
+                                <span id="ttl-crt-amt">0 Crates </span>
+                            </div>
+                            <div>
+                                <button onclick="cancelPurchase()">Cancel</button>
+                                <button onclick="confirmPurchase()" id="cpbtn" disabled>Confirm</button>
+                            </div>
+                        </div>
+                    </div>
+
+                      <div class="order-table">
+                        <div class="orders-info">
+                            <p>Orders list</p>
+                        
+                        <div class="info-table">
+                            <div class="ith" style="grid-template-columns: 2fr 1.5fr 1fr 1fr;">
+                                <span>Purchase Id</span>
+                                <span>Distributor Name</span>
+                                <span>Crate Amount</span>
+                                <!-- <span></span>
+                                <span></span> -->
+                                <span>Time</span>
+                            </div>
+                            <div class="itb" id="purchase-list-container">
+                                <div class="tl" onclick="generateReceipt('ORD-0000000000001')" style="grid-template-columns: 2fr 1.5fr 1fr 1fr;">
+                                    <span>ORD-LWD8K7J-F8A2N</span>
+                                    <span>Chidi Ndupu</span>
+                                    <span>232</span>
+                                    <!-- <span></span>
+                                    <span></span> -->
+                                    <span>08:41:05</span>
+                                </div>
+                            </div>
+                        </div>
+                        </div>  
+                    </div>
+
+                     <div class="pur-overlay" id="pur-overlay" style="display: none;">
+                        <div class="pur-receipt"> 
+                           
+
+                            <div class="dis-info-cnt">
+                                <div>
+                                    <h3>Purchase ID:</h3>
+                                    <span class="oid">PUR-LWD8K7J-F8A2N</span>
+                                </div>
+                                <div>
+                                    <h3>Distributor name:</h3>
+                                    <span>John Williams</span>
+                                </div>
+                                <div>
+                                    <h3>Crates Total:</h3>
+                                    <span><b>123</b> Crates<span>
+                                </div>
+                                
+                                <div>
+                                    <h3>Purchase time:</h3>
+                                    <span>16 Nov, 10:42 AM</span>
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="recepit-items">
+                                <h2>Purchased Drinks</h2>
+                                    <li>
+                                        <div>
+                                        <span>Heineken 60cl</span>
+                                        </div>
+                                        <span>300 Crates</span>
+                                    </li>
+                                    <li>
+                                        <div>
+                                        <span>Desperado</span>
+                                        </div>
+                                        <span>220 Crates</span>
+                                    </li>
+                                    <li>
+                                        <div>
+                                        <span>Big Stout</span>
+                                        </div>
+                                        <span>190 Crates</span>
+                                    </li>
+                            </div>
+
+                            <div class="pur-act-btns" style="margin-top: 10px;">
+                                <button  onclick="closeGeneratedReceipt()">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <span>Close</span>
+                                </button>
+                                
+                            </div>
+                        </div>  
+                    </div>
+                </section>
+            </div>
+            <!-- Finances -->
+            <div class="finance-content content-container" id="finance-content" style="display: none;">
+                <section>
+                    <div class="revenue-area">
+                        <h3>Revenue</h3>
+                    <div class="cntd">
+                        <div class="current">
+                        <div class="rev-cards">
+                            <span id="rev-rev-tyr">₦ 2,000,000,000</span>
+                            <p>This year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-tmth">₦ 200,000,000</span>
+                            <p>This month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-twk">₦ 17,000,000</span>
+                            <p>This week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-ttd">₦ 17,000,000</span>
+                            <p>Today</p>
+                        </div> 
+                        </div>
+                        <div class="past">
+                        <div class="rev-cards">
+                            <span id="rev-rev-lyr">₦ 2,000,000,000</span>
+                            <p>last year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-lmth">₦ 200,000,000</span>
+                            <p>last month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-lwk">₦ 17,000,000</span>
+                            <p>last week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-yst">₦ 17,000,000</span>
+                            <p>Yesterday</p>
+                        </div> 
+                        </div>
+                        </div>
+                    </div>
+                    <div class="profit-area">
+                        <h3>Profits</h3>
+                    <div class="cntd">
+                
+                        <div class="current">
+                        <div class="rev-cards">
+                            <span id="prf-prf-tyr">₦ 2,000,000,000</span>
+                            <p>This year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-tmth">₦ 200,000,000</span>
+                            <p>This month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-twk">₦ 17,000,000</span>
+                            <p>This week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-ttd">₦ 17,000,000</span>
+                            <p>Today</p>
+                        </div> 
+                        </div>
+                        <div class="past">
+                        <div class="rev-cards">
+                            <span id="prf-prf-lyr">₦ 2,000,000,000</span>
+                            <p>last year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-lmth">₦ 200,000,000</span>
+                            <p>last month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-lwk">₦ 17,000,000</span>
+                            <p>last week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-yst">₦ 17,000,000</span>
+                            <p>Yesterday</p>
+                        </div> 
+                        </div>
+                        </div>
+                    </div>
+                    <div class="sales-area">
+                        <h3>Stats</h3>
+
+                        <div class="weekly">
+                            <span style="font-size: 1.1rem !important; font-weight: 700; color: var(--logo-color);">Week:</span>
+                            <div class="current">
+                                <div class="rev-cards">
+                                    <h5>Sales:</h5>
+                                    <span id="fin-sl-twk">₦ 2,000,000,000</span>
+                                    <p>This Week</p>
+                                </div>  
+                                <div class="rev-cards">
+                                    <h5>purchases:</h5>
+                                    <span id="fin-pur-twk">₦ 200,000,000</span>
+                                    <p>This Week</p>
+                                </div> 
+                                <div class="rev-cards">
+                                    <h5>Orders:</h5>
+                                    <span id="fin-ord-twk">₦ 17,000,000</span>
+                                    <p>This Week</p>
+                                </div> 
+                            </div>
+                            <div class="past">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-lwk">₦ 2,000,000,000</span>
+                                <p>Last Week</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-lwk">₦ 200,000,000</span>
+                                <p>Last Week</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-lwk">₦ 17,000,000</span>
+                                <p>Last Week</p>
+                            </div> 
+                            </div>
+                        </div>
+                         <div class="montly">
+                            <span style="font-size: 1.1rem !important; font-weight: 700; color: var(--logo-color);">Month:</span>
+
+
+                            <div class="current">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-tmth">₦ 2,000,000,000</span>
+                                <p>This month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-tmth">₦ 200,000,000</span>
+                                <p>This month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-tmth">₦ 17,000,000</span>
+                                <p>This month</p>
+                            </div> 
+                            </div>
+                            <div class="past">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-lmth">₦ 2,000,000,000</span>
+                                <p>Last month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-lmth">₦ 200,000,000</span>
+                                <p>Last month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-lmth">₦ 17,000,000</span>
+                                <p>Last month</p>
+                            </div> 
+                            </div>
+                        </div>
+                        <div class="year">
+                            <span style="font-size: 1.1rem !important; font-weight: 700; color: var(--logo-color);">Year:</span>
+                            <div class="current">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-tyr">₦ 2,000,000,000</span>
+                                <p>This year</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-tyr">₦ 200,000,000</span>
+                                <p>This year</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-tyr">₦ 17,000,000</span>
+                                <p>This year</p>
+                            </div> 
+                            </div>
+                            <div class="past">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-lyr">₦ 2,000,000,000</span>
+                                <p>Last year</p>
+                            </div>
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-lyr">₦ 200,000,000</span>
+                                <p>Last year</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-lyr">₦ 17,000,000</span>
+                                <p>Last year</p>
+                            </div> 
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Manage Account -->
+            <div class="manage-account-content content-container" id="manage-account-content" style="display: none;">
+                <section>
+                    <form id="signInForm">
+                        <h2>Log in to Gain Full Access</h2>
+                        <div>
+                        <label for="name">Name:</label>
+                        <input type="text" name="" id="SignInInputName" autocomplete="off" required>
+                        </div>  
+                        <div>
+                        <label for="name">Password:</label>
+                        <input type="password" name="" id="SignInInputPassword" required>
+                        </div>  
+                        <button type="submit">Submit</button>
+                        <p id="signInMessage"></p>
+                    </form>
+                    <button style="width: 250px; display: none; margin-top: 15px;" onclick="logOut()" id="logOutBtn">Log Out</button>
+                 </section>   
+            </div>
+            <!-- Cutomers -->
+            <div class="customers-content content-container" id="customer-content" style="display: none;">
+                <section>
+                    <h2>Customer Management</h2>
+                    <p>Manage your customers and track their purchases.</p>
+                    <div class="customer-cards">
+                        <div class="card">
+                            <span id="customer-number-text">0</span>
+                            <p>Total Customers</p>
+                        </div>
+                        <div class="card">
+                            <span id="cmc-text">0</span>
+                            <p>New this Month</p>
+                        </div>
+                        <div class="card">
+                            <span id="cuscntordtxr">18</span>
+                            <p>Orders Today
+                        </div>
+                    </div>
+                    <form id="customer-form">
+                        <h2>New Customer</h2>
+                        <p>Add a new customer to your records.</p>
+                        <div class="c-form-row">
+                            <div>
+                                <label>Customer Name *</label>
+                                <input type="text" name="" id="cus-name-input" required>
+                            </div>
+                            <div>
+                                <label>Phone Number *</label>
+                                <input type="text" name="" id="cus-phone-input" required>
+                            </div>
+                            
+                        </div>
+                        <div class="c-form-row">
+                            <div>
+                                <label>Alternative Phone Number</label>
+                                <input type="text" name="" id="">
+                            </div>
+                            <div>
+                                <label>Email Address</label>
+                                <input type="email" name="" id="">
+                            </div>
+                        </div>
+                        <div class="c-form-c">
+                        <label>Address</label>
+                        <input type="text" name="" id="cus-address-input">
+                        </div> 
+                        <button type="submit"><i class="fa-solid fa-plus"></i> Add Customer</button> 
+                    </form>
+                        <div class="customers-info-table">
+                            <h2>Customer Records</h2>
+                            <div class="cit-header">
+                                <span>CUSTOMERS RECORDS</span>
+                                <span>TOTAL REVENUE</span>
+                            </div>
+                            <div class="cit-body" id="customer-table-cnt">
+                                <div class="cit-row" >
+                                    <div class="cit-row-l">
+                                        <span>John Okafor</span>
+                                        <p>08038444720</p>
+                                        <p><i class="fa-solid fa-location-dot"></i> No. 45 Lagos Street, Gariki II Abuja</p>
+                                    </div>
+                                    <div class="cit-row-r">
+                                        <span>₦ 10500103</span>
+                                        <span>24 Orders</span>
+                                    </div>
+                                </div>
+                                
+                          
+                            </div>
+                    </div>
+
+                <!-- <button class="sales-btn">
+                    <i class="fa-solid fa-plus"></i>
+                </button> -->
+                </section>   
+            </div>
+            <!-- Create Order -->
+            <div class="create-order-content content-container" id="create-order-content" style="display: none;">
+                <section>
+                    <div class="generate-order-form">
+                        <div class="cus-pay">
+                            <div>
+                                <label>Customer:</label>
+                                <select id="sc-selector" class="sc-select">
+                                    <option>Select Customer</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Payment Method:</label>
+                                <select id="" class="pmsl">
+                                    <option value="POS">POS</option>
+                                    <option value="Transfer">Transfer</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="drink-qty">
+                            <div>
+                                <label>Drink:</label>
+                                <select id="dk-selector" class="drnk-select">
+                                    <option>Select Drink  </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Price:</label>
+                                <select id="pr-selector" class="drnk-prc">
+                                    <option>Select Price</option>
+                                </select>
+                            </div>
+                            <div>
+                               <label>Quantity:</label>
+                                <input type="number" id="" class="dk-qnty">
+                            </div>
+                        
+                            <button disabled class="dBtn" onclick="addDrinktoCurrentOrder()">Add</button>
+                        </div>
+                        <div class="extra-prc">
+                            <div>
+                                <label>Extra Item:</label>
+                                <input type="text" name="" id="" class="extra-input" disabled>
+                            </div>
+                            <div>
+                               <label>Amount:</label>
+                                <input type="number" id="" class="extra-input-prc" disabled>
+                            </div>
+                            <button disabled class="dBtn" onclick="addExtratoCurrentOrder()">Add</button>
+                        </div>
+                        <button style="margin-left: auto;" id="create-order-btn" onclick="CreateOrder()">Create Order</button>
+                    </div>
+                    <div class="create-order-checkout">
+                        <div class="coc-cnt" id="coc-cnt">
+                            <div class="coc-header">
+                                <div style="display: flex; flex-direction: column; gap: 5px;">
+                                    <p id="CusNameText">Customer Name</p>
+                                    <span id="CusOrderIDText">order ID</span>
+                                </div>
+                                <span id="PMText">Payment Method</span>
+                            </div>
+                            <div class="coc-body" id="currentOrderListCnt">
+                                <!-- <div class="coc-r">
+                                    <div>
+                                        <h4>Heineken</h4>
+                                        <span>Qty x Price</span>
+                                    </div>
+                                    <div>
+                                        <i class="fa-solid fa-trash"></i>
+                                        <span style="font-weight: 700; font-size: 16px !important ;">₦56000</span>
+                                        <input type="checkbox" class="cb">
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="coc-total-area">
+                            <div>
+                                <span>Total Amount:</span>
+                                <span id="ttl-amt">0</span>
+                            </div>
+                            <div>
+                                <button onclick="cancelCurrentOrder()">Cancel</button>
+                                <button onclick="ConfirmCurrentOrder()">Confirm</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Notes -->
+            <div class="notes-content content-container" id="note-content" style="display: none;">
+               <section>
+                <div class="add-notes-form">
+                    <h3>Add a new note</h3>
+                    <textarea id="add-note-ta"></textarea>
+                    <div>
+                        <button style="background: var(--accent-4);" onclick="cancelNote()">Cancel</button>
+                        <button style="background: var(--accent-3);" onclick="addNewNote()">Add Note <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="cnt-nts" id="cnt-nts">
+
+                    <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui mollitia, dolores porro ipsum libero a omnis! Optio dolorum ipsam quam repudiandae quis. Officia harum tempora culpa aperiam veritatis mollitia, soluta modi itaque architecto, eos ex similique temporibus at officiis laborum quam iusto nobis illum, voluptas nihil maiores quis eum quasi. Animi, quidem impedit fuga vero illo neque fugiat sint. Repellendus incidunt minus soluta quod cumque ea qui distinctio ab ipsa eligendi in sint atque voluptates omnis asperiores tempora est, dolores fugiat molestiae eum, laborum ipsam excepturi! Debitis quae repellat quibusdam dolorum dolore qui, itaque soluta ea corporis asperiores consequuntur quidem!
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione veritatis accusantium tenetur. Eius officia, debitis iusto corporis explicabo sed. Quisquam, at cumque! Impedit omnis asperiores beatae eum vel mollitia et!
+                            </p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>30-12-2026, 11:23:17</span>
+                        </div>
+                    </div>
+                    <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui mollitia, dolores porro ipsum libero a omnis! Optio dolorum ipsam quam repudiandae quis. Officia harum tempora culpa aperiam veritatis mollitia, soluta modi itaque architecto, eos ex similique temporibus at officiis laborum quam iusto nobis illum, voluptas nihil maiores quis eum quasi. Animi, quidem impedit fuga vero illo neque fugiat sint. Repellendus incidunt minus soluta quod cumque ea qui distinctio ab ipsa eligendi in sint atque voluptates omnis asperiores tempora est, dolores fugiat molestiae eum, laborum ipsam excepturi! Debitis quae repellat quibusdam dolorum dolore qui, itaque soluta ea corporis asperiores consequuntur quidem!
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione veritatis accusantium tenetur. Eius officia, debitis iusto corporis explicabo sed. Quisquam, at cumque! Impedit omnis asperiores beatae eum vel mollitia et!
+                            </p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>30-12-2026, 11:23:17</span>
+                        </div>
+                    </div>
+                    <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>Hel ipsum dolor sit amet consectetur adipisicing elit. Qui mollitia, dolores porro ipsum libero a omnis! Optio dolorum ipsam quam repudiandae quis. Officia harum tempora culpa aperiam veritatis mollitia, soluta modi itaque architecto, eos ex similique temporibus at officiis laborum quam iusto nobis illum, voluptas nihil maiores quis eum quasi. Animi, quidem impedit fuga vero illo neque fugiat sint. Repellendus incidunt minus soluta quod cumque ea qui distinctio ab ipsa eligendi in sint atque voluptates omnis asperiores tempora est, dolores fugiat molestiae eum, laborum ipsam excepturi! Debitis quae repellat quibusdam dolorum dolore qui, itaque soluta ea corporis asperiores consequuntur quidem!
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione veritatis accusantium tenetur. Eius officia, debitis iusto corporis explicabo sed. Quisquam, at cumque! Impedit omnis asperiores beatae eum vel mollitia et!
+                            </p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>30-12-2026, 11:23:17</span>
+                        </div>
+                    </div>
+                </div>
+               </section>
+            </div>
+            
+            
+
+            <footer class="footer">
+                <!-- <div class="text">
+                    <p>copyright &copy;
+                    <p id="year">2026</p> <a href="#">Emmanuel</a></p>
+                    <p><a href="#">Contact</a></p>
+                    <p><a href="#">User Guide</a></p>
+                </div>
+                <div class="icons">
+                    <ul>
+                        <li><a href="#"><i class="ri-twitter-x-line"></i></a></li>
+                        <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                        <li><a href="#"><i class="ri-facebook-circle-line"></i></a></li>
+                        <li><a href="#"><i class="ri-snapchat-fill"></i></a></li>
+                        <li><a href="#"><i class="ri-youtube-fill"></i></a></li>
+                    </ul>
+                </div> -->
+            </footer>
+
+        </div>
+
+
+        <script src="script.js"></script>
+        <script src="dashboardCharts.js"></script>
+        <script src="themes.js"></script>
+</body>
+
+</html>
