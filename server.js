@@ -24,6 +24,8 @@ if (!MONGODB_URI || (APP_PASSWORD && !SESSION_SECRET)) {
 const PUBLIC = path.join(__dirname, "public");
 // Only these files can ever be downloaded.
 const FILES = {
+  "/favicon.ico": "image/x-icon",
+  "/shoppilot-favicon.png": "image/png",
   "/style.css": "text/css",
   "/script.js": "text/javascript",
   "/themes.js": "text/javascript",
