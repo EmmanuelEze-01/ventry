@@ -2277,7 +2277,7 @@ function showNoteinNotesCnt() {
 
 function addNewNote() {
   let messageInput = document.getElementById("add-note-ta").value;
-  let id = "note-" + String(notes.length).padStart(4, 0);
+  let id = "note-" + String(notes.length + 1).padStart(4, 0);
   const now = new Date();
   const pad = (num) => String(num).padStart(2, "0");
   const currentTime = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}, ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
