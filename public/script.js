@@ -337,6 +337,10 @@ function showPrices() {
 
 // Combined price-saving function
 function savePrice(id) {
+  if(!isLoggedin){
+    alert("Login to chane the price.")
+    return;
+  }
   // Find the product whose Save Changes button was clicked.
   const product = DrinkData.find((dd) => dd.id === id);
 
@@ -2570,7 +2574,7 @@ let UserData = [
     pasword: "e",
   },
   {
-    name: "Juilet",
+    name: "Juliet",
     pasword: "j",
   },
   {
